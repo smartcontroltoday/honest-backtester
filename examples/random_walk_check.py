@@ -46,5 +46,8 @@ def main(seeds: int) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--seeds", type=int, default=100)
-    main(parser.parse_args().seeds)
+    parser.add_argument("--seeds", type=int, default=100, help="at least 2")
+    args = parser.parse_args()
+    if args.seeds < 2:
+        parser.error("--seeds must be at least 2")
+    main(args.seeds)
