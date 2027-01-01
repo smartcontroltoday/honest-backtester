@@ -161,7 +161,7 @@ def _sample(values: Sequence[Decimal]) -> list[int]:
 
 
 def _ticks(low: Decimal, high: Decimal) -> list[Decimal]:
-    raw = (high - low) / 4
+    raw = (high - low) / 6
     magnitude = Decimal(10) ** raw.adjusted()
     step = next(m * magnitude for m in (1, 2, 5, 10) if m * magnitude >= raw)
     first = (low / step).to_integral_value(rounding="ROUND_CEILING")
