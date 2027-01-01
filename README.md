@@ -19,7 +19,7 @@ on. This package addresses each one in code and tests it:
 Needs [uv](https://docs.astral.sh/uv/); it installs Python 3.12 if necessary.
 
 ```bash
-git clone <this repository> honest-backtester
+git clone https://github.com/smartcontroltoday/honest-backtester.git
 cd honest-backtester
 uv run python examples/sma_cross.py
 ```
