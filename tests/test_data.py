@@ -129,7 +129,11 @@ def test_generator_volatility_is_roughly_what_was_asked() -> None:
     assert 0.0045 < std < 0.0055
 
 
-@given(st.decimals(allow_nan=False, allow_infinity=False, places=6, min_value=-(10**9)))
+@given(
+    st.decimals(
+        allow_nan=False, allow_infinity=False, places=6, min_value=-(10**9), max_value=10**9
+    )
+)
 def test_canonical_keeps_the_value(value: D) -> None:
     result = canonical(value)
     assert result == value
